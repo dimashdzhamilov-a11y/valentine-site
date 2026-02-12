@@ -1,0 +1,1622 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Для нас — День Святого Валентина</title>
+  <meta name="description" content="Нежная страница ко Дню Святого Валентина: наши фото, заметки и музыка." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300,500,700&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#0b0a10;
+      --bg1:#120f1b;
+      --ink:#f7f2f7;
+      --muted:rgba(247,242,247,.72);
+      --soft:rgba(247,242,247,.10);
+      --soft2:rgba(247,242,247,.14);
+      --line:rgba(247,242,247,.16);
+
+      --rose:#ff4f86;
+      --peach:#ffb3c7;
+      --violet:#8b5cf6;
+      --gold:#ffd7a6;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+      --radius2: 28px;
+
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(255,79,134,.18), transparent 55%),
+        radial-gradient(1000px 650px at 85% 20%, rgba(139,92,246,.16), transparent 56%),
+        radial-gradient(900px 600px at 50% 95%, rgba(255,215,166,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding: clamp(18px, 3vw, 34px);}
+    .skip{
+      position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip:focus{left:16px; top:16px; width:auto; height:auto; padding:10px 12px; background:#000; border:1px solid var(--line); border-radius:12px; z-index:9999}
+
+    /* Subtle paper/grain */
+    .grain{
+      pointer-events:none;
+      position:fixed; inset:-40%;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity:.18;
+      transform:rotate(6deg);
+    }
+
+    /* Nav */
+    header{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(11,10,16,.78), rgba(11,10,16,.35));
+      border-bottom:1px solid rgba(247,242,247,.10);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      padding: 14px clamp(18px, 3vw, 34px);
+      max-width: var(--max);
+      margin:0 auto;
+    }
+    .brand{
+      display:flex; align-items:baseline; gap:10px;
+      letter-spacing:.2px;
+      min-width: 210px;
+    }
+    .brand .mark{
+      width:12px; height:12px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, var(--peach), var(--rose) 52%, rgba(255,79,134,.1) 70%);
+      box-shadow: 0 0 0 6px rgba(255,79,134,.10);
+    }
+    .brand .title{
+      font-family: Fraunces, serif;
+      font-weight:700;
+      font-size: 16px;
+    }
+    .brand .date{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+    }
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; flex-wrap:wrap; gap: 8px;
+      justify-content:flex-end;
+    }
+    nav a{
+      text-decoration:none;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid transparent;
+      color: rgba(247,242,247,.86);
+      font-weight: 650;
+      font-size: 13px;
+      letter-spacing:.02em;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    nav a:hover{
+      transform: translateY(-1px);
+      background: rgba(247,242,247,.06);
+      border-color: rgba(247,242,247,.10);
+      color: var(--ink);
+    }
+
+    .actions{
+      display:flex; align-items:center; gap:10px;
+    }
+    .btn{
+      appearance:none; border:0;
+      cursor:pointer;
+      color: var(--ink);
+      font-weight: 750;
+      letter-spacing:.02em;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: rgba(247,242,247,.06);
+      border: 1px solid rgba(247,242,247,.12);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      display:inline-flex; gap:10px; align-items:center;
+      white-space:nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,79,134,.12);
+      border-color: rgba(255,79,134,.28);
+      box-shadow: 0 18px 40px rgba(255,79,134,.08);
+    }
+    .btn:active{transform: translateY(0px) scale(.98)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,79,134,.95), rgba(139,92,246,.85));
+      border-color: rgba(255,79,134,.25);
+      box-shadow: 0 18px 50px rgba(0,0,0,.34);
+    }
+    .btn.primary:hover{
+      box-shadow: 0 26px 70px rgba(255,79,134,.12);
+      border-color: rgba(255,215,166,.25);
+    }
+    .icon{
+      width:16px; height:16px; display:inline-block;
+    }
+
+    /* Hero */
+    main{position:relative}
+    .hero{
+      padding: clamp(26px, 4vw, 56px) 0 10px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: clamp(16px, 3vw, 30px);
+      align-items:stretch;
+    }
+    @media (max-width: 940px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .brand{min-width:auto}
+    }
+
+    .hero-left{
+      position:relative;
+      border-radius: var(--radius2);
+      overflow:hidden;
+      border: 1px solid rgba(247,242,247,.12);
+      background:
+        radial-gradient(900px 520px at 20% 25%, rgba(255,79,134,.22), transparent 60%),
+        radial-gradient(700px 520px at 85% 40%, rgba(139,92,246,.18), transparent 60%),
+        linear-gradient(180deg, rgba(247,242,247,.06), rgba(247,242,247,.02));
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 3.2vw, 34px);
+      min-height: 420px;
+      isolation:isolate;
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      color: rgba(247,242,247,.82);
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .kicker .dot{
+      width: 10px; height:10px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, var(--gold), var(--rose) 58%);
+      box-shadow: 0 0 0 7px rgba(255,79,134,.10);
+    }
+
+    h1{
+      font-family: Fraunces, serif;
+      font-weight: 700;
+      font-size: clamp(34px, 4.7vw, 62px);
+      line-height: 1.02;
+      margin: 14px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .lead{
+      color: rgba(247,242,247,.82);
+      font-size: clamp(15px, 1.2vw + 10px, 18px);
+      line-height: 1.6;
+      max-width: 60ch;
+      margin: 0 0 18px;
+    }
+
+    .hero-cta{
+      display:flex; flex-wrap:wrap; gap:12px;
+      margin-top: 18px;
+      align-items:center;
+    }
+    .hint{
+      color: rgba(247,242,247,.70);
+      font-size: 12.5px;
+      line-height:1.5;
+    }
+    .hint strong{color:rgba(247,242,247,.92)}
+    .sig{
+      margin-top: 22px;
+      display:flex; align-items:center; gap:10px;
+      color: rgba(247,242,247,.72);
+      font-size: 13px;
+    }
+    .sig .line{
+      height:1px; flex:1;
+      background: linear-gradient(90deg, rgba(247,242,247,.18), transparent);
+    }
+
+    /* Decorative hearts */
+    .floaters{position:absolute; inset:0; pointer-events:none; z-index:-1}
+    .floater{
+      position:absolute; opacity:.65; filter: blur(.1px);
+      animation: drift 12s ease-in-out infinite;
+      transform-origin:center;
+    }
+    .floater:nth-child(1){left:8%; top:12%; animation-duration: 14s}
+    .floater:nth-child(2){left:78%; top:10%; animation-duration: 18s; opacity:.55}
+    .floater:nth-child(3){left:62%; top:68%; animation-duration: 16s; opacity:.4}
+    .floater:nth-child(4){left:18%; top:70%; animation-duration: 20s; opacity:.35}
+    @keyframes drift{
+      0%,100%{transform: translateY(0) rotate(-2deg) scale(1)}
+      50%{transform: translateY(14px) rotate(4deg) scale(1.03)}
+    }
+
+    /* Right side: audio + note */
+    .hero-right{
+      display:grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+    }
+    .panel{
+      border-radius: var(--radius);
+      border: 1px solid rgba(247,242,247,.12);
+      background: rgba(247,242,247,.05);
+      box-shadow: 0 18px 55px rgba(0,0,0,.42);
+      overflow:hidden;
+    }
+    .panel .head{
+      padding: 14px 16px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      border-bottom: 1px solid rgba(247,242,247,.10);
+      background: linear-gradient(180deg, rgba(247,242,247,.06), rgba(247,242,247,.02));
+    }
+    .panel .head h2{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .badge{
+      font-size: 12px;
+      color: rgba(247,242,247,.78);
+      border: 1px solid rgba(247,242,247,.14);
+      background: rgba(247,242,247,.05);
+      padding: 6px 10px;
+      border-radius: 999px;
+      letter-spacing:.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      white-space:nowrap;
+    }
+    .panel .body{padding: 14px 16px 16px}
+    .row{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .track{
+      display:flex; gap:10px; align-items:center; min-width:0;
+    }
+    .album{
+      width:40px; height:40px; border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,215,166,.9), rgba(255,79,134,.85) 55%, rgba(139,92,246,.65));
+      box-shadow: 0 14px 30px rgba(255,79,134,.10);
+      border: 1px solid rgba(247,242,247,.14);
+      flex:0 0 auto;
+      position:relative;
+      overflow:hidden;
+    }
+    .album:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: conic-gradient(from 180deg, rgba(255,255,255,.18), transparent 35%, rgba(255,255,255,.10), transparent 70%);
+      animation: spin 10s linear infinite;
+      opacity:.9;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .meta{min-width:0}
+    .meta .name{
+      font-weight: 800;
+      letter-spacing:.01em;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .meta .artist{
+      font-size: 12.5px;
+      color: rgba(247,242,247,.70);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .transport{
+      display:flex; gap:10px; align-items:center;
+    }
+    .small{
+      font-size: 12px;
+      color: rgba(247,242,247,.70);
+    }
+
+    .bar{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items:center;
+    }
+    input[type="range"]{
+      -webkit-appearance:none;
+      appearance:none;
+      width:100%;
+      height: 4px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(255,79,134,.95), rgba(139,92,246,.75));
+      outline:none;
+    }
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      appearance:none;
+      width: 16px; height:16px;
+      border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.55));
+      border: 1px solid rgba(0,0,0,.35);
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+
+    /* Note */
+    .note{
+      padding: 18px 18px 20px;
+      background:
+        radial-gradient(800px 420px at 20% 15%, rgba(255,79,134,.18), transparent 55%),
+        radial-gradient(700px 420px at 85% 55%, rgba(255,215,166,.14), transparent 55%),
+        linear-gradient(180deg, rgba(247,242,247,.06), rgba(247,242,247,.03));
+    }
+    .note h3{
+      font-family: Fraunces, serif;
+      margin:0 0 8px;
+      font-size: 20px;
+      letter-spacing:-0.01em;
+    }
+    .note p{
+      margin:0;
+      color: rgba(247,242,247,.80);
+      line-height:1.7;
+      font-size: 14.5px;
+    }
+    .note .fields{
+      margin-top: 14px;
+      display:grid;
+      gap:10px;
+    }
+    .field{
+      display:grid;
+      gap:6px;
+    }
+    label{
+      font-size: 12px;
+      color: rgba(247,242,247,.70);
+      font-weight: 700;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+    }
+    .input, textarea{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid rgba(247,242,247,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(247,242,247,.92);
+      padding: 12px 12px;
+      outline:none;
+      font-family: inherit;
+      transition: border-color .18s ease, transform .18s ease, background .18s ease;
+    }
+    textarea{min-height: 92px; resize: vertical}
+    .input:focus, textarea:focus{
+      border-color: rgba(255,79,134,.45);
+      background: rgba(0,0,0,.28);
+    }
+
+    /* Sections */
+    section{
+      padding: 34px 0;
+    }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .section-title h2{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: clamp(22px, 2.2vw, 30px);
+      letter-spacing:-0.02em;
+    }
+    .section-title p{
+      margin:0;
+      color: rgba(247,242,247,.70);
+      max-width: 62ch;
+      line-height:1.6;
+      font-size: 13.5px;
+    }
+
+    /* Gallery (allowed as it's a photo list) */
+    .gallery{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr .9fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .gallery{grid-template-columns: 1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .gallery{grid-template-columns: 1fr}
+    }
+
+    .photo{
+      position:relative;
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(247,242,247,.12);
+      background:
+        radial-gradient(900px 420px at 10% 20%, rgba(255,79,134,.18), transparent 55%),
+        radial-gradient(800px 420px at 80% 70%, rgba(139,92,246,.16), transparent 55%),
+        linear-gradient(180deg, rgba(247,242,247,.06), rgba(247,242,247,.02));
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+      min-height: 240px;
+      isolation:isolate;
+    }
+    .photo.tall{min-height: 360px}
+    .photo.wide{grid-column: span 2; min-height: 300px}
+    @media (max-width: 980px){
+      .photo.wide{grid-column: auto}
+    }
+
+    .photo .frame{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.06), transparent 40%),
+        radial-gradient(1000px 520px at 30% 20%, rgba(255,215,166,.12), transparent 60%);
+      opacity:.95;
+    }
+
+    /* "Photo" placeholder with SVG silhouette */
+    .photo svg{
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      opacity:.95;
+    }
+    .photo .cap{
+      position:absolute; left:14px; right:14px; bottom:14px;
+      display:flex; justify-content:space-between; align-items:flex-end; gap: 10px;
+    }
+    .cap .txt{
+      min-width:0;
+    }
+    .cap .txt .t{
+      font-weight: 850;
+      letter-spacing:.01em;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .cap .txt .s{
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: rgba(247,242,247,.72);
+      line-height:1.35;
+    }
+    .pill{
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 7px 10px;
+      border: 1px solid rgba(247,242,247,.16);
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(10px);
+      white-space:nowrap;
+    }
+
+    /* Timeline */
+    .timeline{
+      display:grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 18px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .timeline{grid-template-columns: 1fr}
+    }
+    .timeline .big{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(247,242,247,.12);
+      background:
+        radial-gradient(900px 520px at 12% 18%, rgba(255,79,134,.20), transparent 56%),
+        radial-gradient(700px 520px at 82% 65%, rgba(139,92,246,.16), transparent 60%),
+        linear-gradient(180deg, rgba(247,242,247,.06), rgba(247,242,247,.02));
+      box-shadow: var(--shadow);
+      padding: 18px 18px 20px;
+      position:sticky;
+      top: 86px;
+    }
+    @media (max-width: 900px){
+      .timeline .big{position:relative; top:auto}
+    }
+    .timeline .big h3{
+      margin: 0 0 6px;
+      font-family: Fraunces, serif;
+      font-size: 22px;
+      letter-spacing:-0.02em;
+    }
+    .timeline .big p{
+      margin:0;
+      color: rgba(247,242,247,.78);
+      line-height:1.7;
+      font-size: 14.5px;
+    }
+    .moments{
+      display:grid;
+      gap: 12px;
+    }
+    .moment{
+      border-radius: 18px;
+      border: 1px solid rgba(247,242,247,.12);
+      background: rgba(247,242,247,.05);
+      padding: 14px 14px 14px;
+      display:grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      align-items:center;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .moment:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,79,134,.25);
+      background: rgba(255,79,134,.08);
+    }
+    .stamp{
+      height: 72px;
+      border-radius: 16px;
+      border: 1px solid rgba(247,242,247,.14);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,215,166,.60), rgba(255,79,134,.55) 55%, rgba(139,92,246,.30));
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    }
+    .stamp:after{
+      content:"";
+      position:absolute; inset:-50%;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,.10) 0 8px, transparent 8px 16px);
+      opacity:.35;
+      transform: rotate(10deg);
+    }
+    .moment h4{
+      margin:0;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing:.01em;
+    }
+    .moment p{
+      margin: 4px 0 0;
+      color: rgba(247,242,247,.72);
+      font-size: 13.5px;
+      line-height:1.55;
+    }
+
+    /* Footer */
+    footer{
+      padding: 30px 0 40px;
+      border-top: 1px solid rgba(247,242,247,.10);
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.25));
+    }
+    .foot{
+      display:flex; flex-wrap:wrap; gap: 12px;
+      align-items:flex-start; justify-content:space-between;
+    }
+    .foot .left{
+      max-width: 70ch;
+      color: rgba(247,242,247,.72);
+      font-size: 13.5px;
+      line-height:1.7;
+    }
+    .foot .right{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+
+    /* Reveal */
+    .reveal{opacity:0; transform: translateY(10px); filter: blur(3px)}
+    .reveal.in{opacity:1; transform: translateY(0); filter: blur(0); transition: opacity .7s ease, transform .7s ease, filter .7s ease}
+    .stagger > *{opacity:0; transform: translateY(10px)}
+    .stagger.in > *{opacity:1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease}
+    .stagger.in > *:nth-child(1){transition-delay:.02s}
+    .stagger.in > *:nth-child(2){transition-delay:.10s}
+    .stagger.in > *:nth-child(3){transition-delay:.18s}
+    .stagger.in > *:nth-child(4){transition-delay:.26s}
+    .stagger.in > *:nth-child(5){transition-delay:.34s}
+
+    /* Modal */
+    dialog{
+      border: 1px solid rgba(247,242,247,.14);
+      border-radius: 22px;
+      padding: 0;
+      max-width: min(860px, calc(100vw - 26px));
+      width: 100%;
+      background:
+        radial-gradient(900px 520px at 18% 12%, rgba(255,79,134,.22), transparent 60%),
+        radial-gradient(700px 520px at 85% 65%, rgba(139,92,246,.18), transparent 60%),
+        linear-gradient(180deg, rgba(16,14,24,.92), rgba(10,9,14,.92));
+      color: var(--ink);
+      box-shadow: 0 30px 120px rgba(0,0,0,.75);
+      overflow:hidden;
+    }
+    dialog::backdrop{
+      background: rgba(0,0,0,.62);
+      backdrop-filter: blur(6px);
+    }
+    .modal-head{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 16px;
+      border-bottom:1px solid rgba(247,242,247,.10);
+      background: rgba(247,242,247,.04);
+    }
+    .modal-head h3{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: 18px;
+    }
+    .modal-body{padding: 16px}
+    .uploader{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:start;
+    }
+    @media (max-width: 820px){
+      .uploader{grid-template-columns: 1fr}
+    }
+    .drop{
+      border-radius: 18px;
+      border: 1px dashed rgba(247,242,247,.22);
+      background: rgba(0,0,0,.18);
+      padding: 14px;
+    }
+    .drop p{margin:0; color: rgba(247,242,247,.78); line-height:1.6; font-size: 13.5px}
+    .drop .mini{margin-top:10px; color: rgba(247,242,247,.66); font-size: 12.5px}
+    .drop input{margin-top: 12px; width:100%}
+    .preview{
+      border-radius: 18px;
+      border: 1px solid rgba(247,242,247,.12);
+      background: rgba(247,242,247,.05);
+      padding: 14px;
+      min-height: 150px;
+    }
+    .preview .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .thumb{
+      border-radius: 14px;
+      overflow:hidden;
+      border: 1px solid rgba(247,242,247,.12);
+      background: rgba(0,0,0,.25);
+      aspect-ratio: 1 / 1;
+      display:grid; place-items:center;
+      position:relative;
+    }
+    .thumb img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .thumb button{
+      position:absolute;
+      top:8px; right:8px;
+      width:28px; height:28px;
+      border-radius: 999px;
+      border: 1px solid rgba(247,242,247,.20);
+      background: rgba(0,0,0,.45);
+      color: var(--ink);
+      cursor:pointer;
+      display:grid; place-items:center;
+    }
+    .thumb button:hover{background: rgba(255,79,134,.25); border-color: rgba(255,79,134,.40)}
+    .help{
+      margin-top: 10px;
+      color: rgba(247,242,247,.70);
+      font-size: 12.5px;
+      line-height:1.55;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important}
+      .reveal,.stagger > *{opacity:1 !important; transform:none !important; filter:none !important}
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#content">Перейти к содержимому</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand" aria-label="Логотип и дата">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="title">Наша история</span>
+        <span class="date">14 FEB</span>
+      </div>
+
+      <nav aria-label="Навигация">
+        <ul>
+          <li><a href="#gallery">Фото</a></li>
+          <li><a href="#moments">Моменты</a></li>
+          <li><a href="#music">Музыка</a></li>
+          <li><a href="#note">Записка</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions">
+        <button class="btn" id="openModal" type="button" aria-haspopup="dialog" aria-controls="modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          Добавить фото
+        </button>
+        <button class="btn primary" id="playHero" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 7.5v9l8-4.5-8-4.5Z" fill="currentColor"/>
+          </svg>
+          Включить
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-left reveal">
+          <div class="floaters" aria-hidden="true">
+            <svg class="floater" width="72" height="72" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s-7.2-4.4-9.7-9C.2 7.5 3 4.6 6.2 5c1.8.2 3.1 1.4 3.8 2.5.7-1.1 2-2.3 3.8-2.5 3.2-.4 6 2.5 3.9 7-2.5 4.6-9.7 9-9.7 9Z"
+                fill="rgba(255,79,134,.55)" stroke="rgba(255,215,166,.55)" stroke-width="0.6"/>
+            </svg>
+            <svg class="floater" width="64" height="64" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s-7.2-4.4-9.7-9C.2 7.5 3 4.6 6.2 5c1.8.2 3.1 1.4 3.8 2.5.7-1.1 2-2.3 3.8-2.5 3.2-.4 6 2.5 3.9 7-2.5 4.6-9.7 9-9.7 9Z"
+                fill="rgba(139,92,246,.42)" stroke="rgba(247,242,247,.38)" stroke-width="0.6"/>
+            </svg>
+            <svg class="floater" width="78" height="78" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s-7.2-4.4-9.7-9C.2 7.5 3 4.6 6.2 5c1.8.2 3.1 1.4 3.8 2.5.7-1.1 2-2.3 3.8-2.5 3.2-.4 6 2.5 3.9 7-2.5 4.6-9.7 9-9.7 9Z"
+                fill="rgba(255,215,166,.22)" stroke="rgba(255,79,134,.30)" stroke-width="0.6"/>
+            </svg>
+            <svg class="floater" width="58" height="58" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s-7.2-4.4-9.7-9C.2 7.5 3 4.6 6.2 5c1.8.2 3.1 1.4 3.8 2.5.7-1.1 2-2.3 3.8-2.5 3.2-.4 6 2.5 3.9 7-2.5 4.6-9.7 9-9.7 9Z"
+                fill="rgba(247,242,247,.10)" stroke="rgba(247,242,247,.22)" stroke-width="0.6"/>
+            </svg>
+          </div>
+
+          <div class="kicker">
+            <span class="dot" aria-hidden="true"></span>
+            <span>День Святого Валентина</span>
+          </div>
+
+          <h1>Одна страница. <br>Одна песня. <br>И мы.</h1>
+          <p class="lead">
+            Это маленькое место для наших фотографий, тёплых слов и музыки.
+            Добавь снимки прямо здесь (они сохраняются у тебя в браузере) и включай
+            трек, когда захочется вернуть тот самый момент.
+          </p>
+
+          <div class="hero-cta stagger" id="heroStagger">
+            <button class="btn primary" type="button" id="scrollToGallery">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 4v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M7 12l5 5 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Открыть фото
+            </button>
+
+            <button class="btn" type="button" id="saveNoteBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 7h10M7 11h10M7 15h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M6 3h9l3 3v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
+              Сохранить записку
+            </button>
+
+            <div class="hint">
+              <strong>Важно:</strong> чтобы музыка «Moldanazar — Ozyń ǵana» звучала,
+              добавь файл <code>.mp3</code> (если у тебя есть) — ниже в блоке «Музыка».
+              <br>
+              (Мы не встраиваем трек из интернета, чтобы всё работало стабильно.)
+            </div>
+          </div>
+
+          <div class="sig" aria-label="Подпись">
+            <span>С любовью —</span>
+            <span class="line" aria-hidden="true"></span>
+            <span id="sigNames">мы вдвоём</span>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="panel reveal" id="music">
+            <div class="head">
+              <h2>Музыка</h2>
+              <span class="badge" id="musicStatus">нет файла</span>
+            </div>
+            <div class="body">
+              <div class="row">
+                <div class="track" aria-label="Трек">
+                  <div class="album" aria-hidden="true"></div>
+                  <div class="meta">
+                    <div class="name" title="Ozyń ǵana">Ozyń ǵana</div>
+                    <div class="artist" title="Moldanazar">Moldanazar</div>
+                  </div>
+                </div>
+
+                <div class="transport">
+                  <button class="btn" type="button" id="togglePlay" aria-label="Воспроизвести или пауза">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" id="playIcon">
+                      <path d="M9 7.5v9l8-4.5-8-4.5Z" fill="currentColor"/>
+                    </svg>
+                    <span id="playText">Play</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="bar" aria-label="Прогресс">
+                <span class="small" id="curTime">0:00</span>
+                <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка" />
+                <span class="small" id="durTime">—:—</span>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <div class="row" aria-label="Загрузка музыки">
+                <div class="small">
+                  Добавь файл песни (mp3/m4a/ogg) в этот сайт:
+                </div>
+                <label class="btn" for="musicFile" style="cursor:pointer">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M8 7l4-4 4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                  Загрузить
+                </label>
+                <input id="musicFile" type="file" accept="audio/*" hidden />
+              </div>
+
+              <p class="help">
+                Подсказка для VS Code: положи файл рядом с <code>index.html</code>, например
+                <code>music/ozyn-gana.mp3</code>, и нажми «Загрузить».
+              </p>
+
+              <audio id="audio" preload="metadata"></audio>
+            </div>
+          </div>
+
+          <div class="panel note reveal" id="note">
+            <h3>Записка</h3>
+            <p>
+              Здесь можно оставить слова, которые хочется хранить рядом с фотографиями.
+              Текст сохраняется на этом устройстве (LocalStorage).
+            </p>
+
+            <div class="fields" aria-label="Поля записки">
+              <div class="field">
+                <label for="names">Наши имена (как подпись)</label>
+                <input class="input" id="names" placeholder="Например: Алина & Данияр" autocomplete="off" />
+              </div>
+
+              <div class="field">
+                <label for="message">Сообщение</label>
+                <textarea id="message" placeholder="Напиши здесь что-нибудь тёплое…"></textarea>
+              </div>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="row">
+              <button class="btn primary" type="button" id="saveNoteBtn2">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 3h12l3 3v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M8 3v6h8V3" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+                Сохранить
+              </button>
+
+              <button class="btn" type="button" id="clearNoteBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M10 11v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M14 11v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M9 7l1-3h4l1 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M7 7l1 14h8l1-14" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+                Очистить
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gallery" class="reveal">
+      <div class="section-title">
+        <div>
+          <h2>Наши фото</h2>
+          <p>Добавь свои фотографии через «Добавить фото». Ниже — красивая галерея: твои снимки + несколько художественных «кадров», пока фото не добавлены.</p>
+        </div>
+      </div>
+
+      <div class="gallery" id="galleryGrid" aria-label="Галерея фотографий">
+        <!-- User images will be injected here -->
+        <!-- Fallback art tiles -->
+        <article class="photo tall" data-fallback="1">
+          <div class="frame" aria-hidden="true"></div>
+          <svg viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="rgba(255,79,134,.38)"/>
+                <stop offset=".55" stop-color="rgba(139,92,246,.22)"/>
+                <stop offset="1" stop-color="rgba(255,215,166,.18)"/>
+              </linearGradient>
+              <filter id="b1">
+                <feGaussianBlur stdDeviation="18"/>
+              </filter>
+            </defs>
+            <rect width="1200" height="900" fill="url(#g1)"/>
+            <circle cx="260" cy="240" r="160" fill="rgba(247,242,247,.16)" filter="url(#b1)"/>
+            <circle cx="920" cy="620" r="240" fill="rgba(0,0,0,.22)" filter="url(#b1)"/>
+            <path d="M180 730C320 560 450 600 560 520C700 420 820 430 1020 250" stroke="rgba(247,242,247,.24)" stroke-width="16" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="cap">
+            <div class="txt">
+              <div class="t">Плейсхолдер кадра</div>
+              <div class="s">Добавь фото — и здесь появится настоящий момент.</div>
+            </div>
+            <span class="pill">#тепло</span>
+          </div>
+        </article>
+
+        <article class="photo" data-fallback="2">
+          <div class="frame" aria-hidden="true"></div>
+          <svg viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="rgba(255,215,166,.22)"/>
+                <stop offset=".5" stop-color="rgba(255,79,134,.20)"/>
+                <stop offset="1" stop-color="rgba(139,92,246,.16)"/>
+              </linearGradient>
+              <filter id="b2"><feGaussianBlur stdDeviation="22"/></filter>
+            </defs>
+            <rect width="1200" height="900" fill="url(#g2)"/>
+            <rect x="140" y="160" width="360" height="520" rx="46" fill="rgba(0,0,0,.18)"/>
+            <rect x="540" y="220" width="520" height="420" rx="56" fill="rgba(247,242,247,.12)" filter="url(#b2)"/>
+            <path d="M270 430c50-90 160-90 210 0c-50 90-160 90-210 0Z" fill="rgba(247,242,247,.16)"/>
+          </svg>
+          <div class="cap">
+            <div class="txt">
+              <div class="t">Ещё один кадр</div>
+              <div class="s">Можно заменить на вашу фотографию.</div>
+            </div>
+            <span class="pill">#вместе</span>
+          </div>
+        </article>
+
+        <article class="photo wide" data-fallback="3">
+          <div class="frame" aria-hidden="true"></div>
+          <svg viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="rgba(139,92,246,.22)"/>
+                <stop offset=".55" stop-color="rgba(255,79,134,.22)"/>
+                <stop offset="1" stop-color="rgba(247,242,247,.10)"/>
+              </linearGradient>
+              <filter id="b3"><feGaussianBlur stdDeviation="20"/></filter>
+            </defs>
+            <rect width="1200" height="900" fill="url(#g3)"/>
+            <circle cx="260" cy="540" r="220" fill="rgba(0,0,0,.22)" filter="url(#b3)"/>
+            <circle cx="880" cy="360" r="260" fill="rgba(247,242,247,.14)" filter="url(#b3)"/>
+            <path d="M140 720c160-140 250-120 380-200s240-170 560-340" stroke="rgba(255,215,166,.32)" stroke-width="14" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="cap">
+            <div class="txt">
+              <div class="t">Панорама чувств</div>
+              <div class="s">Когда добавите фото — галерея станет вашей на 100%.</div>
+            </div>
+            <span class="pill">#14feb</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="moments" class="reveal">
+      <div class="section-title">
+        <div>
+          <h2>Моменты, которые хочется повторить</h2>
+          <p>Небольшая «лента памяти». Можно отредактировать текст прямо в коде или сделать свои пункты.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="big">
+          <h3 id="momentTitle">Наше “сейчас”</h3>
+          <p id="momentText">
+            Пусть этот сайт будет тихой открыткой, которая не пропадёт в чате.
+            Здесь остаются фото, слова и музыка — всё, что делает нас настоящими.
+          </p>
+          <div style="height:14px"></div>
+          <button class="btn" type="button" id="randomMoment">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h6l2 3h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 17h6l2-3h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 5l2 2-2 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 15l2 2-2 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Показать другой момент
+          </button>
+        </div>
+
+        <div class="moments" id="momentsList" aria-label="Список моментов">
+          <article class="moment" tabindex="0" data-title="Первое «привет»" data-text="С него началось всё: лёгкое, смешное, и почему-то сразу важное.">
+            <div class="stamp" aria-hidden="true"></div>
+            <div>
+              <h4>Первое «привет»</h4>
+              <p>С него началось всё: лёгкое, смешное, и почему-то сразу важное.</p>
+            </div>
+          </article>
+
+          <article class="moment" tabindex="0" data-title="Любимая прогулка" data-text="Там, где было холодно снаружи, но очень тепло рядом с тобой.">
+            <div class="stamp" aria-hidden="true"></div>
+            <div>
+              <h4>Любимая прогулка</h4>
+              <p>Там, где было холодно снаружи, но очень тепло рядом с тобой.</p>
+            </div>
+          </article>
+
+          <article class="moment" tabindex="0" data-title="Смех до слёз" data-text="Когда смеёмся так, будто весь мир на паузе.">
+            <div class="stamp" aria-hidden="true"></div>
+            <div>
+              <h4>Смех до слёз</h4>
+              <p>Когда смеёмся так, будто весь мир на паузе.</p>
+            </div>
+          </article>
+
+          <article class="moment" tabindex="0" data-title="Та самая песня" data-text="Moldanazar — Ozyń ǵana. Включаешь — и снова мы.">
+            <div class="stamp" aria-hidden="true"></div>
+            <div>
+              <h4>Та самая песня</h4>
+              <p>Moldanazar — Ozyń ǵana. Включаешь — и снова мы.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div class="left">
+          <strong style="color:rgba(247,242,247,.92)">Как пользоваться:</strong>
+          <br>
+          1) Открой <code>index.html</code> в браузере. 2) Нажми «Добавить фото» и выбери изображения.
+          3) В «Музыка» загрузи аудиофайл. 4) Записку можно сохранить/очистить.
+          <br><br>
+          Примечание: фото и текст сохраняются <em>локально</em> в твоём браузере. Если открыть на другом устройстве — нужно добавить заново.
+        </div>
+        <div class="right">
+          <button class="btn" type="button" id="exportBtn" title="Скачать данные в JSON">Экспорт</button>
+          <label class="btn" for="importFile" title="Загрузить сохранение из JSON" style="cursor:pointer">Импорт</label>
+          <input id="importFile" type="file" accept="application/json" hidden />
+          <button class="btn" type="button" id="resetAllBtn" title="Удалить фото/заметки/настройки">Сбросить всё</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Add photos -->
+  <dialog id="modal" aria-label="Добавить фотографии">
+    <div class="modal-head">
+      <h3>Добавить фотографии</h3>
+      <button class="btn" type="button" id="closeModal" aria-label="Закрыть">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        Закрыть
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="uploader">
+        <div class="drop">
+          <p><strong>Выбери изображения</strong> (jpg/png/webp). Они сохранятся в браузере.</p>
+          <p class="mini">Если фото большие, сайт может замедлиться. Лучше 6–18 снимков, средний размер.</p>
+          <input id="photoFiles" type="file" accept="image/*" multiple />
+          <p class="help">Можно также перетаскивать файлы сюда.</p>
+        </div>
+
+        <div class="preview">
+          <div class="small" style="margin-bottom:10px">Предпросмотр</div>
+          <div class="grid" id="previewGrid" aria-label="Предпросмотр загруженных фото"></div>
+          <div class="help">Нажми на крестик на превью, чтобы удалить снимок перед сохранением.</div>
+          <div style="height:12px"></div>
+          <div class="row">
+            <button class="btn primary" type="button" id="savePhotos">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 3h12l3 3v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M8 21V11h8v10" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
+              Сохранить фото
+            </button>
+            <button class="btn" type="button" id="clearPreview">Очистить превью</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // ---------- Utilities ----------
+    const $ = (s, el=document) => el.querySelector(s);
+    const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+    function formatTime(sec){
+      if(!isFinite(sec)) return "—:—";
+      sec = Math.max(0, sec|0);
+      const m = Math.floor(sec/60);
+      const s = sec%60;
+      return `${m}:${String(s).padStart(2,'0')}`;
+    }
+
+    // ---------- Reveal on scroll ----------
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      }
+    }, {threshold: 0.12});
+
+    $$('.reveal, .stagger').forEach(el => io.observe(el));
+    // trigger stagger in hero immediately if visible
+    requestAnimationFrame(()=> $('#heroStagger')?.classList.add('in'));
+
+    // ---------- Moments interactivity ----------
+    const momentTitle = $('#momentTitle');
+    const momentText  = $('#momentText');
+    const moments = $$('#momentsList .moment');
+
+    function setMoment(title, text){
+      momentTitle.textContent = title;
+      momentText.textContent = text;
+    }
+
+    moments.forEach(m=>{
+      const apply = () => setMoment(m.dataset.title, m.dataset.text);
+      m.addEventListener('click', apply);
+      m.addEventListener('keydown', (ev)=>{
+        if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); apply(); }
+      });
+    });
+
+    $('#randomMoment').addEventListener('click', ()=>{
+      const m = moments[Math.floor(Math.random()*moments.length)];
+      setMoment(m.dataset.title, m.dataset.text);
+    });
+
+    // ---------- Note (LocalStorage) ----------
+    const LS_NOTE = 'valentine_note_v1';
+    const LS_NAMES = 'valentine_names_v1';
+    const namesInput = $('#names');
+    const msgInput = $('#message');
+    const sigNames = $('#sigNames');
+
+    function loadNote(){
+      const n = localStorage.getItem(LS_NOTE);
+      const nm = localStorage.getItem(LS_NAMES);
+      if(nm){ namesInput.value = nm; sigNames.textContent = nm; }
+      if(n){ msgInput.value = n; }
+    }
+    function saveNote(){
+      localStorage.setItem(LS_NOTE, msgInput.value.trim());
+      localStorage.setItem(LS_NAMES, namesInput.value.trim());
+      sigNames.textContent = namesInput.value.trim() || 'мы вдвоём';
+      // small visual feedback
+      const btns = [$('#saveNoteBtn'), $('#saveNoteBtn2')];
+      btns.forEach(b=>{
+        b.animate([
+          {transform:'translateY(0) scale(1)', filter:'brightness(1)'},
+          {transform:'translateY(-1px) scale(1.01)', filter:'brightness(1.15)'},
+          {transform:'translateY(0) scale(1)', filter:'brightness(1)'}
+        ], {duration: 420, easing:'cubic-bezier(.2,.8,.2,1)'});
+      });
+    }
+    function clearNote(){
+      localStorage.removeItem(LS_NOTE);
+      localStorage.removeItem(LS_NAMES);
+      namesInput.value = '';
+      msgInput.value = '';
+      sigNames.textContent = 'мы вдвоём';
+    }
+
+    $('#saveNoteBtn').addEventListener('click', saveNote);
+    $('#saveNoteBtn2').addEventListener('click', saveNote);
+    $('#clearNoteBtn').addEventListener('click', clearNote);
+    namesInput.addEventListener('input', ()=> sigNames.textContent = namesInput.value.trim() || 'мы вдвоём');
+
+    loadNote();
+
+    // ---------- Smooth scroll ----------
+    $('#scrollToGallery').addEventListener('click', ()=>{
+      $('#gallery').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    // ---------- Audio ----------
+    const audio = $('#audio');
+    const togglePlay = $('#togglePlay');
+    const playText = $('#playText');
+    const playIcon = $('#playIcon');
+    const playHero = $('#playHero');
+    const musicFile = $('#musicFile');
+    const musicStatus = $('#musicStatus');
+    const seek = $('#seek');
+    const curTime = $('#curTime');
+    const durTime = $('#durTime');
+
+    const LS_AUDIO_NAME = 'valentine_audio_name_v1';
+
+    function setPlayUI(isPlaying){
+      playText.textContent = isPlaying ? 'Pause' : 'Play';
+      playIcon.innerHTML = isPlaying
+        ? `<path d="M7 6.8h3.2v10.4H7V6.8Zm6.8 0H17v10.4h-3.2V6.8Z" fill="currentColor"/>`
+        : `<path d="M9 7.5v9l8-4.5-8-4.5Z" fill="currentColor"/>`;
+      playHero.innerHTML = isPlaying
+        ? `<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6.8h3.2v10.4H7V6.8Zm6.8 0H17v10.4h-3.2V6.8Z" fill="currentColor"/></svg> Пауза`
+        : `<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 7.5v9l8-4.5-8-4.5Z" fill="currentColor"/></svg> Включить`;
+    }
+
+    function updateTimes(){
+      curTime.textContent = formatTime(audio.currentTime);
+      durTime.textContent = formatTime(audio.duration);
+      if(isFinite(audio.duration) && audio.duration > 0){
+        seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
+      }else{
+        seek.value = 0;
+      }
+    }
+
+    togglePlay.addEventListener('click', async ()=>{
+      if(!audio.src){
+        // prompt user
+        musicFile.click();
+        return;
+      }
+      if(audio.paused) await audio.play();
+      else audio.pause();
+    });
+
+    playHero.addEventListener('click', async ()=>{
+      $('#music').scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(async ()=>{
+        if(!audio.src){ musicFile.click(); return; }
+        if(audio.paused) await audio.play();
+        else audio.pause();
+      }, 420);
+    });
+
+    audio.addEventListener('play', ()=> setPlayUI(true));
+    audio.addEventListener('pause', ()=> setPlayUI(false));
+    audio.addEventListener('timeupdate', updateTimes);
+    audio.addEventListener('loadedmetadata', updateTimes);
+    audio.addEventListener('ended', ()=> setPlayUI(false));
+
+    seek.addEventListener('input', ()=>{
+      if(!isFinite(audio.duration) || audio.duration <= 0) return;
+      audio.currentTime = (Number(seek.value)/1000) * audio.duration;
+      updateTimes();
+    });
+
+    musicFile.addEventListener('change', ()=>{
+      const f = musicFile.files && musicFile.files[0];
+      if(!f) return;
+
+      const url = URL.createObjectURL(f);
+      audio.src = url;
+      audio.load();
+
+      musicStatus.textContent = 'файл выбран';
+      localStorage.setItem(LS_AUDIO_NAME, f.name);
+
+      // Try autoplay after selection (may be blocked; user already interacted)
+      audio.play().catch(()=>{});
+    });
+
+    // Restore audio label (cannot restore file itself for security reasons)
+    const lastAudioName = localStorage.getItem(LS_AUDIO_NAME);
+    if(lastAudioName){
+      musicStatus.textContent = 'выбрать снова';
+      musicStatus.title = `Последний файл: ${lastAudioName} (нужно выбрать заново)`;
+    }
+
+    // ---------- Photos: store in localStorage as DataURLs ----------
+    const LS_PHOTOS = 'valentine_photos_v1';
+    const modal = $('#modal');
+    const openModal = $('#openModal');
+    const closeModal = $('#closeModal');
+    const photoFiles = $('#photoFiles');
+    const previewGrid = $('#previewGrid');
+    const savePhotosBtn = $('#savePhotos');
+    const clearPreviewBtn = $('#clearPreview');
+    const galleryGrid = $('#galleryGrid');
+
+    let pending = []; // {name, dataUrl}
+
+    function openDialog(){
+      if(typeof modal.showModal === 'function') modal.showModal();
+      else modal.setAttribute('open','');
+    }
+    function closeDialog(){
+      if(typeof modal.close === 'function') modal.close();
+      else modal.removeAttribute('open');
+    }
+
+    openModal.addEventListener('click', openDialog);
+    closeModal.addEventListener('click', closeDialog);
+    modal.addEventListener('click', (e)=>{
+      const r = modal.getBoundingClientRect();
+      const inDialog = (r.top <= e.clientY && e.clientY <= r.bottom && r.left <= e.clientX && e.clientX <= r.right);
+      if(!inDialog) closeDialog();
+    });
+
+    function readFileAsDataURL(file){
+      return new Promise((resolve, reject)=>{
+        const fr = new FileReader();
+        fr.onload = ()=> resolve(String(fr.result));
+        fr.onerror = reject;
+        fr.readAsDataURL(file);
+      });
+    }
+
+    function renderPreview(){
+      previewGrid.innerHTML = '';
+      pending.slice(0, 12).forEach((p, idx)=>{
+        const d = document.createElement('div');
+        d.className = 'thumb';
+        const img = document.createElement('img');
+        img.alt = `Фото ${idx+1}: ${p.name}`;
+        img.src = p.dataUrl;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.setAttribute('aria-label', `Удалить ${p.name} из превью`);
+        del.textContent = '×';
+        del.addEventListener('click', ()=>{
+          pending.splice(idx,1);
+          renderPreview();
+        });
+        d.appendChild(img);
+        d.appendChild(del);
+        previewGrid.appendChild(d);
+      });
+
+      if(pending.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'small';
+        empty.style.color = 'rgba(247,242,247,.66)';
+        empty.textContent = 'Пока пусто — выбери фото слева.';
+        previewGrid.appendChild(empty);
+      }
+    }
+
+    async function handleFiles(files){
+      const list = Array.from(files || []).filter(f => f.type.startsWith('image/'));
+      for(const f of list){
+        // keep memory reasonable: skip very large files > 6MB
+        if(f.size > 6 * 1024 * 1024) continue;
+        const dataUrl = await readFileAsDataURL(f);
+        pending.push({name: f.name, dataUrl});
+      }
+      renderPreview();
+    }
+
+    photoFiles.addEventListener('change', ()=> handleFiles(photoFiles.files));
+
+    // Drag & drop onto the left drop zone
+    const drop = $('.drop');
+    ['dragenter','dragover'].forEach(evName=>{
+      drop.addEventListener(evName, (e)=>{
+        e.preventDefault();
+        drop.style.borderColor = 'rgba(255,79,134,.45)';
+        drop.style.background = 'rgba(255,79,134,.08)';
+      });
+    });
+    ['dragleave','drop'].forEach(evName=>{
+      drop.addEventListener(evName, (e)=>{
+        e.preventDefault();
+        drop.style.borderColor = 'rgba(247,242,247,.22)';
+        drop.style.background = 'rgba(0,0,0,.18)';
+      });
+    });
+    drop.addEventListener('drop', (e)=>{
+      handleFiles(e.dataTransfer.files);
+    });
+
+    clearPreviewBtn.addEventListener('click', ()=>{
+      pending = [];
+      photoFiles.value = '';
+      renderPreview();
+    });
+
+    function loadStoredPhotos(){
+      try{
+        const raw = localStorage.getItem(LS_PHOTOS);
+        if(!raw) return [];
+        const arr = JSON.parse(raw);
+        if(!Array.isArray(arr)) return [];
+        return arr.filter(x => x && typeof x.dataUrl === 'string');
+      }catch{ return []; }
+    }
+
+    function saveStoredPhotos(arr){
+      localStorage.setItem(LS_PHOTOS, JSON.stringify(arr));
+    }
+
+    function photoTileTemplate({dataUrl, caption, tag}, idx){
+      const art = document.createElement('article');
+      art.className = 'photo';
+      if(idx % 5 === 0) art.classList.add('tall');
+      if(idx % 7 === 0) art.classList.add('wide');
+
+      art.innerHTML = `
+        <div class="frame" aria-hidden="true"></div>
+        <svg viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="blurShadow${idx}"><feGaussianBlur stdDeviation="18"/></filter>
+          </defs>
+          <rect width="1200" height="900" fill="rgba(0,0,0,.15)"/>
+          <circle cx="960" cy="220" r="220" fill="rgba(255,79,134,.14)" filter="url(#blurShadow${idx})"/>
+          <circle cx="220" cy="700" r="260" fill="rgba(139,92,246,.12)" filter="url(#blurShadow${idx})"/>
+        </svg>
+        <img alt="${caption ? caption.replaceAll('"','&quot;') : `Фото ${idx+1}`}" src="${dataUrl}"
+             style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.92; mix-blend-mode:screen; filter:saturate(1.05) contrast(1.02);" />
+        <div class="cap">
+          <div class="txt">
+            <div class="t">${caption || `Наш кадр №${idx+1}`}</div>
+            <div class="s">${new Date().toLocaleDateString('ru-RU', {day:'2-digit', month:'long'})}</div>
+          </div>
+          <span class="pill">${tag || '#любовь'}</span>
+        </div>
+      `;
+      return art;
+    }
+
+    function renderGallery(){
+      const stored = loadStoredPhotos();
+
+      // Keep fallback tiles visible if no stored photos.
+      const fallbacks = $$('[data-fallback]', galleryGrid);
+      if(stored.length > 0){
+        fallbacks.forEach(f => f.style.display = 'none');
+      } else {
+        fallbacks.forEach(f => f.style.display = '');
+      }
+
+      // Remove old user tiles
+      $$('.photo[data-user="1"]', galleryGrid).forEach(n => n.remove());
+
+      // Insert user tiles at top
+      stored.slice().reverse().forEach((p, idx)=>{
+        const tile = photoTileTemplate({
+          dataUrl: p.dataUrl,
+          caption: p.caption || '',
+          tag: p.tag || ''
+        }, idx);
+        tile.dataset.user = "1";
+        galleryGrid.insertBefore(tile, galleryGrid.firstChild);
+      });
+    }
+
+    savePhotosBtn.addEventListener('click', ()=>{
+      if(pending.length === 0){
+        closeDialog();
+        return;
+      }
+      const stored = loadStoredPhotos();
+      const merged = stored.concat(pending.map(p=>({
+        name: p.name,
+        dataUrl: p.dataUrl,
+        caption: '', // user can later adjust in exported JSON if desired
+        tag: ''
+      })));
+
+      // limit to 24 photos for performance
+      const trimmed = merged.slice(-24);
+      saveStoredPhotos(trimmed);
+
+      pending = [];
+      photoFiles.value = '';
+      renderPreview();
+      renderGallery();
+      closeDialog();
+
+      $('#gallery').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    // Initialize
+    renderPreview();
+    renderGallery();
+
+    // ---------- Export/Import/Reset ----------
+    $('#exportBtn').addEventListener('click', ()=>{
+      const data = {
+        version: 1,
+        note: localStorage.getItem(LS_NOTE) || '',
+        names: localStorage.getItem(LS_NAMES) || '',
+        photos: loadStoredPhotos(),
+        audioName: localStorage.getItem(LS_AUDIO_NAME) || ''
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'valentine-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=> URL.revokeObjectURL(a.href), 1200);
+    });
+
+    $('#importFile').addEventListener('change', async ()=>{
+      const f = $('#importFile').files && $('#importFile').files[0];
+      if(!f) return;
+      try{
+        const text = await f.text();
+        const data = JSON.parse(text);
+        if(data && typeof data === 'object'){
+          if(typeof data.note === 'string') localStorage.setItem(LS_NOTE, data.note);
+          if(typeof data.names === 'string') localStorage.setItem(LS_NAMES, data.names);
+          if(Array.isArray(data.photos)) localStorage.setItem(LS_PHOTOS, JSON.stringify(data.photos));
+          if(typeof data.audioName === 'string') localStorage.setItem(LS_AUDIO_NAME, data.audioName);
+          loadNote();
+          renderGallery();
+          alert('Импорт выполнен.');
+        }
+      }catch(e){
+        alert('Не удалось импортировать JSON.');
+      }finally{
+        $('#importFile').value = '';
+      }
+    });
+
+    $('#resetAllBtn').addEventListener('click', ()=>{
+      const ok = confirm('Удалить все фото/записку/настройки на этом устройстве?');
+      if(!ok) return;
+      localStorage.removeItem(LS_NOTE);
+      localStorage.removeItem(LS_NAMES);
+      localStorage.removeItem(LS_PHOTOS);
+      localStorage.removeItem(LS_AUDIO_NAME);
+      pending = [];
+      renderPreview();
+      loadNote();
+      renderGallery();
+      musicStatus.textContent = 'нет файла';
+      audio.pause();
+      audio.src = '';
+    });
+  </script>
+</body>
+</html>
